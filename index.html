@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <title>Password Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Password Generator</h1>
+      <p>Create strong, random passwords with a few clicks.</p>
+    </header>
+
+    <!-- Output -->
+    <section class="card">
+      <label class="field-label" for="passwordOutput">Generated password</label>
+      <div class="output-row">
+        <input
+          id="passwordOutput"
+          class="password-output"
+          type="text"
+          readonly
+          placeholder="Click Generate to create a password"
+        />
+        <button id="copyBtn" class="btn ghost" type="button">
+          Copy
+        </button>
+      </div>
+      <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+    </section>
+
+    <!-- Controls -->
+    <section class="card">
+      <!-- Length -->
+      <div class="row space-between">
+        <label class="field-label" for="lengthRange">Length</label>
+        <span id="lengthValue" class="badge">16</span>
+      </div>
+      <input
+        id="lengthRange"
+        type="range"
+        min="6"
+        max="40"
+        value="16"
+        step="1"
+      />
+
+      <!-- Options -->
+      <div class="options-grid">
+        <label class="checkbox">
+          <input id="lowercaseOpt" type="checkbox" checked />
+          <span>Lowercase (a–z)</span>
+        </label>
+        <label class="checkbox">
+          <input id="uppercaseOpt" type="checkbox" checked />
+          <span>Uppercase (A–Z)</span>
+        </label>
+        <label class="checkbox">
+          <input id="numbersOpt" type="checkbox" checked />
+          <span>Numbers (0–9)</span>
+        </label>
+        <label class="checkbox">
+          <input id="symbolsOpt" type="checkbox" />
+          <span>Symbols (!@#$…)</span>
+        </label>
+      </div>
+
+      <!-- Strength -->
+      <div class="strength-row">
+        <span class="field-label">Strength</span>
+        <div class="strength-indicator">
+          <div id="strengthBar" class="strength-bar"></div>
+        </div>
+        <span id="strengthLabel" class="strength-label">Medium</span>
+      </div>
+
+      <!-- Generate -->
+      <div class="actions">
+        <button id="generateBtn" class="btn primary" type="button">
+          Generate password
+        </button>
+      </div>
+
+      <p class="hint">
+        Tip: Use at least 16 characters and include all character types for the strongest passwords.
+      </p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
